@@ -24,7 +24,7 @@ async function main() {
     nostrObj.subscribeToDmEvents();
     const customEvent = new event();
     customEvent.on("nostrDmRecevied", (data) => {
-        console.log("event recevied from nostr " + data);
+        // console.log("event recevied from nostr " + data);
 
     });
 

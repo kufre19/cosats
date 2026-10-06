@@ -86,21 +86,23 @@ class Adapter{
 
     
         const data = await response.json();
-        // console.log(data);
+        // console.log(data.message.tool_calls[0].function.arguments);
+        // console.log(data.message.tool_calls[0].function);
         // return;
         return await this.parseModelResponse(data);
 
     }
 
 
-    // function to parse request 
+    // function to parse request / response from the model into data the agent object can use 
     async parseModelResponse(response){
         let parsedResponse = {tools:[]};
+        let message = {};
         switch (this.provider[configKey.MODEL_PROVIDER]) {
            
             case "openai":
                 console.log(response);
-                let message = response['choices'][0]['message'];
+                message = response['choices'][0]['message'];
                 parsedResponse.message = message;
                 console.log(message);
    
@@ -113,7 +115,20 @@ class Adapter{
                 });
 
                 break;
+            case "qwen":
+                console.log(response);
+                message = response.message;
+                parsedResponse.message = message;
+                console.log(message);
+   
+                parsedResponse.content =  message.content;
 
+                parsedResponse.message.tool_calls.forEach(tool => {
+                   let tool_arguments = tool.function.arguments
+                   parsedResponse.tools.push({toolName: tool.function.name, toolArguments: tool_arguments})
+                    
+                });
+                break;
             default:
                 break;
 

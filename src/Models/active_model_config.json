@@ -1,0 +1,7 @@
+{
+  "model_environment": "offline",
+  "model_provider": "qwen",
+  "model_name": "sam860/qwen3:4b",
+  "model_api_endpoint": "http://127.0.0.1:11434/api/chat",
+  "has_set_api_key": true
+}

@@ -92,8 +92,11 @@ class Nostr {
             },
             {
                 onevent(nostrEvent) {
-                    const myEventEmitter  = new event();
-                    myEventEmitter.emit("nostrDmRecevied", nostrEvent);
+                    // const myEventEmitter  = new event();
+                    // myEventEmitter.emit("nostrDmRecevied", nostrEvent);
+                    // console.log('got event:', event)
+                },
+                oneose() {
                     console.log('got event:', event)
                 }
             }

@@ -1,7 +1,8 @@
 {
     "local":{
         "Qwen":[
-            "Qwen3.5b"
+            "Qwen3.5b",
+            "qwen3-toolcall"
         ]
 
     },

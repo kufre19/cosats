@@ -4331,6 +4331,22 @@ function enc(data, sk, pk) {
 function dec(ciphertext, sk, pk) {
   return JSON.parse(v2.decrypt(ciphertext, convKey(sk, pk)));
 }
+function buildRumor(content) {
+  const kindDm = {
+    kind: 14,
+    content,
+    tags: [["p", RECIPIENT_PUBKEY]]
+  };
+  const r = {
+    created_at: Math.floor(Date.now() / 1e3),
+    content: "",
+    tags: [],
+    ...kindDm,
+    pubkey: ownerPk
+  };
+  r.id = getEventHash(r);
+  return r;
+}
 function buildSeal(rumor) {
   return finalizeEvent({
     kind: 13,
@@ -4377,7 +4393,7 @@ function connect() {
   setStatus("warn", "connecting\u2026");
   let conversationHistory = getConversationHistory();
   conversationHistory.forEach((conversation) => {
-    addMessage(conversation.by, conversation.content, conversation.timestamp);
+    addMessage(conversation.role, conversation.content, conversation.timestamp);
   });
   let fetchedEvents = [];
   pool.subscribe(
@@ -4409,7 +4425,7 @@ function connect() {
   );
 }
 async function sendDm(text) {
-  const rumor = `buildRumor`(text);
+  const rumor = buildRumor(text);
   const seal = buildSeal(rumor);
   const wrap = buildGiftWrap(seal);
   console.log("[NIP-59] rumor (unsigned kind-14):", rumor);

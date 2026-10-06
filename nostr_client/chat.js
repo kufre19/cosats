@@ -171,7 +171,7 @@ function connect() {
   let conversationHistory = getConversationHistory();
 
   conversationHistory.forEach(conversation => {
-    addMessage(conversation.by, conversation.content, conversation.timestamp)
+    addMessage(conversation.role, conversation.content, conversation.timestamp)
     
   });
   let fetchedEvents = [];
@@ -207,7 +207,7 @@ function connect() {
 }
 
 async function sendDm(text) {
-  const rumor = `buildRumor`(text);
+  const rumor = buildRumor(text);
   const seal = buildSeal(rumor);
   const wrap = buildGiftWrap(seal);
 
