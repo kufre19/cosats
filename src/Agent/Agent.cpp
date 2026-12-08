@@ -24,7 +24,7 @@ std::vector<skillInfo> getAllAllSkillsMetaData()
 {
     std::vector <skillInfo> extractedSkills;
      // loop through all the files to get the meta data of each skill file and hold for usage 
-    std::string skill_dir = ".agents/skills/";
+    std::string skill_dir = "extra/.agents/skills/";
     // std::string filepath = ".agents/skills/use-nostr.md";
 
     std::filesystem::directory_iterator all_skills(skill_dir);
@@ -158,37 +158,36 @@ std::string getSystemPrompt(){
  void sendMessageToModel(std::string message)
 {
     std::string systemPrompt = getSystemPrompt();
-    std::ifstream toolsJson("tools.json");
+    std::ifstream toolsJson("extra/.agents/tools.json");
 
     json tools = json::parse(toolsJson);
-    
-    const modelResponse = sendRequestToModel(message,systemPrompt,tools);
-    return modelResponse;
+    sendRequestToModel(message,systemPrompt,tools);
+    // return modelResponse;
 }
 
-void useModelResponse(parsedModelResponse)
-{
+// void useModelResponse(parsedModelResponse)
+// {
 
-    if(parsedModelResponse.tools.lenght === 0)
-    {
-        // model just wants to send a message to the user and end 
-        console.log("Model just wants to send a message to the user and end the loop");
-    }else{
-        parsedModelResponse.tools.forEach(async tool => {
-            let toolName = tool.toolName;
-            let toolArguments = tool.toolArguments;
-            console.log(toolName, toolArguments);
-            let executeToolObj = new ExecuteTool(toolName,toolArguments);
-            let result = await executeToolObj.executeTool();
-            console.log(result);
-            if(result === false)
-            {
-                console.log(`Error executing tool: ${toolName}`);
-            }
-        });
-    }
+//     if(parsedModelResponse.tools.lenght === 0)
+//     {
+//         // model just wants to send a message to the user and end 
+//         console.log("Model just wants to send a message to the user and end the loop");
+//     }else{
+//         parsedModelResponse.tools.forEach(async tool => {
+//             let toolName = tool.toolName;
+//             let toolArguments = tool.toolArguments;
+//             console.log(toolName, toolArguments);
+//             let executeToolObj = new ExecuteTool(toolName,toolArguments);
+//             let result = await executeToolObj.executeTool();
+//             console.log(result);
+//             if(result === false)
+//             {
+//                 console.log(`Error executing tool: ${toolName}`);
+//             }
+//         });
+//     }
    
-}
+// }
 
 void testAgent()
 {
@@ -196,8 +195,8 @@ void testAgent()
     "this is a test to make sure everything connects, send a message to the" 
     "agent owner via nostr telling them the setup was successful and connection is completed";
 
-    void parsedModelResponse = sendMessageToModel(message);
-    useModelResponse(parsedModelResponse);
+    sendMessageToModel(message);
+    // useModelResponse(parsedModelResponse);
 
 }
 
@@ -207,7 +206,7 @@ void initializeAgent()
     // INIT MODEL 
     initModel();
     // CALL THE TEST FUNCTION 
-    std::cout << getSystemPrompt() << "\n";
-    
+    testAgent();
+
 
 }

@@ -18,3 +18,5 @@ using json = nlohmann::json;
 
 
 void setAdapterConfigs(ModelConfigs provider, std::string systemPrompt, json tools, std::string modelApiKey);
+
+void promptModel(std::string messageToModel);
